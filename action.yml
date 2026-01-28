@@ -1,0 +1,35 @@
+name: "VATFIX – Technical VAT Validation"
+description: "Deterministic EU VAT technical validation for CI workflows. Emits technical facts only. No legal meaning."
+author: "VATFIX"
+
+branding:
+  icon: "shield"
+  color: "gray-dark"
+
+inputs:
+  api_key:
+    description: "VATFIX Plus API key"
+    required: true
+
+  country_code:
+    description: "ISO 3166-1 alpha-2 country code"
+    required: true
+
+  vat_number:
+    description: "VAT number (country prefix excluded)"
+    required: true
+
+  customer_email:
+    description: "Contact or billing email"
+    required: true
+
+outputs:
+  format_valid:
+    description: "Boolean technical validation result"
+
+  technical_trace_id:
+    description: "Non-authoritative technical trace identifier"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
